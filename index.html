@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit Worksheet 100+</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- WRAPPER UTAMA (Fruit Market Theme) --- */
+        .lynk-wrapper {
+            font-family: 'Nunito', sans-serif; 
+            background-color: #FFFBEB; /* Warna Cream Lemon */
+            color: #9A3412; /* Coklat Tua (Warna Keranjang) */
+            width: 100%;
+            position: relative;
+            overflow-x: hidden;
+            padding-bottom: 60px;
+        }
+        /* Pattern Daun Halus */
+        .lynk-wrapper::before {
+            content: ""; position: absolute; top:0; left:0; width:100%; height:100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24"><path fill="%23A3E635" fill-opacity="0.2" d="M17,8C8,10 5.9,16.17 3.82,21.34L5.71,22L6.66,19.7C7.14,19.87 7.64,20 8,20C19,20 22,3 22,3C21,5 14,5.25 9,6.25C4,7.25 2,11.5 2,13.5C2,15.5 3.75,17.25 3.75,17.25C7,8 17,8 17,8Z"/></svg>');
+            pointer-events: none; z-index: 0;
+        }
+
+        h1, h2, h3, .font-fruit {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* --- DEKORASI BUAH (Floating Fruits) --- */
+        .fruit-deco {
+            position: absolute; font-size: 30px;
+            animation: float-fruit 5s ease-in-out infinite; z-index: 1; opacity: 0.8;
+        }
+        .f1 { top: 20px; left: 10px; animation-delay: 0s; }
+        .f2 { top: 150px; right: 10px; animation-delay: 1s; font-size: 40px; }
+        .f3 { top: 300px; left: -5px; animation-delay: 2s; }
+        .f4 { top: 450px; right: 20px; animation-delay: 0.5s; font-size: 25px; }
+
+        @keyframes float-fruit {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(10deg); }
+        }
+
+        /* --- ANIMATION: JELLY POP (Memantul) --- */
+        .jelly-item {
+            opacity: 0;
+            transform: scale(0.8);
+            transition: opacity 0.5s ease;
+        }
+        .jelly-item.active {
+            opacity: 1;
+            animation: jelly 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+        }
+        @keyframes jelly {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1.05); } 70% { transform: scale(0.95); } 100% { transform: scale(1); }
+        }
+
+        /* --- HERO: FRUIT BASKET --- */
+        .basket-container {
+            position: relative;
+            width: 240px; height: 280px;
+            margin: 30px auto 40px auto;
+        }
+        .basket-base {
+            position: absolute; bottom: 0; left: 0;
+            width: 100%; height: 100px;
+            background: #D97706; /* Warna Keranjang */
+            border-radius: 0 0 40px 40px;
+            border: 4px solid #9A3412;
+            box-shadow: inset 0 -10px 20px rgba(0,0,0,0.2);
+            z-index: 2;
+            /* Tekstur Anyaman (CSS) */
+            background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,0.1) 10px, rgba(0,0,0,0.1) 20px), repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(0,0,0,0.1) 10px, rgba(0,0,0,0.1) 20px);
+        }
+        /* Pegangan Keranjang */
+        .basket-handle {
+            position: absolute; top: -40px; left: 50%; transform: translateX(-50%);
+            width: 180px; height: 100px;
+            border: 8px solid #9A3412;
+            border-bottom: none;
+            border-radius: 100px 100px 0 0;
+            z-index: 1;
+        }
+        
+        /* Gambar Produk (Di dalam keranjang) */
+        .basket-content {
+            position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%) rotate(-3deg);
+            width: 180px; height: 240px;
+            background: white;
+            border: 3px solid #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+            z-index: 3; overflow: hidden;
+        }
+        .basket-content img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Badge 100+ */
+        .fruit-badge {
+            position: absolute; top: -20px; right: -10px;
+            background: #EF4444; color: white;
+            padding: 8px 15px; border-radius: 30px;
+            font-weight: 800; font-size: 14px;
+            transform: rotate(10deg); z-index: 20;
+            border: 2px solid #fff; box-shadow: 2px 2px 0px #9A3412;
+        }
+
+        /* --- CONTENT CARDS (Fruit Slices) --- */
+        .slice-card {
+            background: white;
+            border-radius: 50px; /* Bentuk Lonjong */
+            padding: 15px 20px;
+            margin-bottom: 12px;
+            border: 2px solid;
+            position: relative;
+        }
+        .sc-red { border-color: #FCA5A5; background: #FEF2F2; } /* Strawberry */
+        .sc-orange { border-color: #FDBA74; background: #FFF7ED; } /* Orange */
+        .sc-green { border-color: #86EFAC; background: #F0FDF4; } /* Melon/Kiwi */
+
+        .slice-icon {
+            position: absolute; left: -10px; top: 50%; transform: translateY(-50%);
+            font-size: 24px; background: white; border-radius: 50%; padding: 5px;
+            border: 2px solid;
+        }
+        .sc-red .slice-icon { border-color: #FCA5A5; }
+        .sc-orange .slice-icon { border-color: #FDBA74; }
+        .sc-green .slice-icon { border-color: #86EFAC; }
+
+        /* --- MRR CARD (Sticker) --- */
+        .mrr-sticker {
+            background: #FDE68A; /* Kuning Pisang */
+            border: 2px dashed #D97706;
+            transform: rotate(-2deg);
+            padding: 20px; border-radius: 12px; text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="lynk-wrapper">
+        <div class="fruit-deco f1">🍎</div>
+        <div class="fruit-deco f2">🍌</div>
+        <div class="fruit-deco f3">🍇</div>
+        <div class="fruit-deco f4">🍊</div>
+
+        <div class="w-full flex justify-center py-6 relative z-10">
+            <div class="jelly-item bg-white/80 backdrop-blur px-5 py-2 rounded-full border-2 border-red-200 shadow-sm">
+                <span class="text-xs font-extrabold tracking-widest text-red-500 font-fruit">🍓 FRUIT SERIES</span>
+            </div>
+        </div>
+
+        <section class="w-full px-6 pb-6 relative z-10 text-center">
+            <div class="w-full max-w-lg mx-auto">
+                
+                <h1 class="jelly-item text-4xl font-fruit font-bold text-red-600 leading-none mb-1">
+                    Belajar Seru <br> <span class="text-green-600">Tema Buah!</span>
+                </h1>
+                
+                <div class="jelly-item flex justify-center items-center gap-2 mb-2 mt-2">
+                    <span class="text-gray-400 line-through text-xs font-bold">Rp 39.000</span>
+                    <span class="text-lg font-bold text-white bg-green-500 px-3 py-0.5 rounded-full shadow-sm font-fruit">Rp 15.000</span>
+                </div>
+
+                <div class="jelly-item basket-container">
+                    <div class="basket-handle"></div>
+                    <div class="basket-base"></div>
+                    
+                    <div class="basket-content">
+                        <div class="fruit-badge">100+ Hal</div>
+                        <img src="https://cdn.lynkid.my.id/draft-products/23-12-2025/1766473373775_8204277.png" alt="Cover">
+                    </div>
+                </div>
+
+                <p class="jelly-item text-sm text-[#9A3412] leading-relaxed font-bold px-2">
+                    Worksheet segar untuk usia 2-7 Tahun. 
+                    <br><span class="text-xs font-normal bg-white px-2 py-1 rounded-full border border-red-200">All In One Package</span>
+                </p>
+
+            </div>
+        </section>
+
+        <section class="w-full px-6 py-8 relative z-10">
+            <div class="max-w-lg mx-auto">
+                
+                <h3 class="jelly-item text-center text-sm font-fruit font-bold text-red-500 mb-6 uppercase tracking-wide">
+                    Menu Belajar Hari Ini
+                </h3>
+                
+                <div class="jelly-item slice-card sc-red">
+                    <div class="slice-icon">🍓</div>
+                    <div class="ml-8">
+                        <h4 class="font-bold text-red-700">Usia 2-3 Tahun (Pemula)</h4>
+                        <p class="text-[10px] font-bold text-red-500 mt-1 leading-tight">Mewarnai • Tracing • Bentuk • Warna • Huruf a-z • Menempel</p>
+                    </div>
+                </div>
+
+                <div class="jelly-item slice-card sc-orange">
+                    <div class="slice-icon">🍊</div>
+                    <div class="ml-8">
+                        <h4 class="font-bold text-orange-700">Usia 4-5 Tahun (Menengah)</h4>
+                        <p class="text-[10px] font-bold text-orange-500 mt-1 leading-tight">Gunting Tempel • Besar Kecil • Angka 1-10 • Huruf Kapital & Kecil</p>
+                    </div>
+                </div>
+
+                <div class="jelly-item slice-card sc-green">
+                    <div class="slice-icon">🍈</div>
+                    <div class="ml-8">
+                        <h4 class="font-bold text-green-700">Usia 6-7 Tahun (Mahir)</h4>
+                        <p class="text-[10px] font-bold text-green-500 mt-1 leading-tight">Membaca Kalimat • Menulis • Berhitung Lanjut</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="w-full px-6 pb-6 relative z-10">
+            <div class="jelly-item max-w-lg mx-auto mrr-sticker">
+                <span class="text-3xl block mb-1">🍌</span>
+                <h3 class="text-sm font-fruit font-bold text-[#D97706] mb-2 uppercase">
+                    Lisensi Bisnis (MRR)
+                </h3>
+                <p class="text-xs text-[#92400E] leading-relaxed">
+                    File ini boleh kamu <strong>JUAL KEMBALI</strong>. Cuan 100% masuk ke dompetmu!
+                </p>
+            </div>
+        </section>
+
+        <section class="w-full px-6 pb-8 relative z-10">
+            <div class="jelly-item max-w-lg mx-auto bg-white/60 p-4 rounded-xl border border-green-200 shadow-sm text-center backdrop-blur-sm">
+                <h3 class="text-xs font-bold text-green-600 mb-3 uppercase">Tips Hemat & Awet</h3>
+                
+                <div class="grid grid-cols-3 gap-2 text-[#9A3412]">
+                    <div class="bg-red-50 p-2 rounded-lg">
+                        <div class="text-lg">🖨️</div>
+                        <p class="text-[9px] font-bold mt-1">Print A4/A5</p>
+                    </div>
+                    <div class="bg-orange-50 p-2 rounded-lg">
+                        <div class="text-lg">✨</div>
+                        <p class="text-[9px] font-bold mt-1">Laminating</p>
+                    </div>
+                    <div class="bg-green-50 p-2 rounded-lg">
+                        <div class="text-lg">🖊️</div>
+                        <p class="text-[9px] font-bold mt-1">Wipe Clean</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="w-full px-6 py-8 flex flex-col items-center text-center relative z-10">
+            <div class="jelly-item">
+                <h2 class="text-xl font-fruit font-bold mb-1 text-red-600">Yuk, Panen Ilmunya!</h2>
+                <p class="text-xs text-[#9A3412] max-w-xs mb-4">
+                    100 Halaman penuh warna & aktivitas segar.
+                </p>
+                
+                <div class="animate-bounce flex flex-col items-center gap-1 opacity-90">
+                    <p class="text-[10px] font-bold text-green-600 tracking-widest uppercase font-fruit">
+                        Klik Tombol di Bawah 👇
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.jelly-item').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
